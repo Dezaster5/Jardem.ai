@@ -6,6 +6,8 @@
 
 ## Запуск
 
+Для Windows см. [запуск через PowerShell](README-LABS.md).
+
 Нужны Docker, Node.js 20+, Flutter 3.41+.
 
 ```bash
