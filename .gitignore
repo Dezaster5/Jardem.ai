@@ -22,3 +22,9 @@ mobile/**/.flutter-plugins-dependencies
 mobile/**/ios/Pods/
 mobile/**/.gradle/
 mobile/**/local.properties
+*.jks
+*.keystore
+*.p12
+**/key.properties
+*.apk
+*.aab

@@ -5,6 +5,8 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+val releaseKeystore = providers.environmentVariable("JARDEM_ANDROID_KEYSTORE").orNull
+
 android {
     namespace = "ai.jardem.jardem_citizen"
     compileSdk = flutter.compileSdkVersion
@@ -30,11 +32,25 @@ android {
         versionName = flutter.versionName
     }
 
+    if (releaseKeystore != null) {
+        signingConfigs.create("release") {
+            storeFile = file(releaseKeystore)
+            storePassword = providers.environmentVariable("JARDEM_ANDROID_STORE_PASSWORD").get()
+            keyAlias = providers.environmentVariable("JARDEM_ANDROID_KEY_ALIAS").get()
+            keyPassword = providers.environmentVariable("JARDEM_ANDROID_KEY_PASSWORD").get()
+        }
+    }
+
     buildTypes {
+        debug {
+            manifestPlaceholders["jardemCleartext"] = "true"
+        }
+        getByName("profile") {
+            manifestPlaceholders["jardemCleartext"] = "true"
+        }
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            manifestPlaceholders["jardemCleartext"] = "false"
+            signingConfig = signingConfigs.findByName("release")
         }
     }
 }

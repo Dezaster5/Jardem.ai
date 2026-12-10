@@ -50,6 +50,34 @@ def test_health_meta_catalog(client):
         "Экстренная помощь", "Плановая помощь", "Детская скорая", "Реанимация"]
 
 
+def test_public_demo_keeps_guest_incidents_separate(almaty):
+    settings = Settings(public_demo=True, jwt_secret="test-" * 10, demo_pin="4321",
+                        database_url="", redis_url="")
+    with TestClient(create_app(settings, graph=almaty, run_loop=False)) as demo:
+        assert demo.get("/api/v1/meta").json()["public_demo"] is True
+        for role, body in (
+            ("responder", {"login": "smp7", "pin": "4321"}),
+            ("dispatcher", {"login": "dispatcher", "pin": "4321"}),
+            ("citizen", {"phone": "+7 777 123 45 67"}),
+        ):
+            assert demo.post(f"/api/v1/auth/{role}", json=body).status_code == 403
+
+        first, second = [demo.post("/api/v1/auth/guest").json() for _ in range(2)]
+        assert first["user"]["id"] != second["user"]["id"]
+        owner = {"Authorization": f"Bearer {first['token']}"}
+        other = {"Authorization": f"Bearer {second['token']}"}
+        response = demo.post("/api/v1/incidents", headers=owner, json={
+            **HOME, "category": "planned", "address": "Демо", "phone": "00000000000",
+        })
+        assert response.status_code == 201
+        incident = response.json()
+        assert incident["caller_phone"] == ""
+        path = f"/api/v1/incidents/{incident['id']}"
+        assert demo.get(path, headers=owner).status_code == 200
+        assert demo.get(path, headers=other).status_code == 403
+        assert demo.post(f"{path}/cancel", headers=owner).status_code == 200
+
+
 def test_departments_listing_and_nearest(client):
     everything = client.get("/api/v1/departments").json()
     assert len(everything) == 44

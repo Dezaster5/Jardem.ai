@@ -5,6 +5,7 @@ import contextlib
 import time
 from dataclasses import asdict
 from typing import Annotated, Literal
+from uuid import uuid4
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, WebSocket
 from pydantic import BaseModel, Field
@@ -96,12 +97,14 @@ async def meta(r: Rt) -> dict:
         "city": "Алматы", "center": ALMATY_CENTER,
         "bbox": [min(lats), min(lons), max(lats), max(lons)],
         "demo": True,
+        "public_demo": r.settings.public_demo,
         "disclaimer": "Демонстрационная платформа. Экипажи и вызовы смоделированы. "
                       "В реальной экстренной ситуации звоните 112.",
         "emergency_phone": "112", "phones": {s.value: p for s, p in SERVICE_PHONES.items()},
         "strategy": r.engine.strategy, "strategies": list(STRATEGIES),
         "auto_dispatch": r.engine.auto_dispatch, "sim_speed": r.sim_speed,
         "app_url": r.settings.public_app_url,
+        "android_download_url": r.settings.android_download_url,
     }
 
 
@@ -304,6 +307,8 @@ def _session(r: Runtime, who: Principal) -> dict:
 
 @router.post("/auth/citizen")
 async def auth_citizen(r: Rt, body: CitizenLogin) -> dict:
+    if r.settings.public_demo:
+        raise HTTPException(403, "use a guest session")
     digits = [ch for ch in body.phone if ch.isdigit()]
     if len(digits) < 10:
         raise HTTPException(422, "phone number is too short")
@@ -311,8 +316,17 @@ async def auth_citizen(r: Rt, body: CitizenLogin) -> dict:
                                  body.phone.strip()))
 
 
+@router.post("/auth/guest")
+async def auth_guest(r: Rt) -> dict:
+    if not r.settings.public_demo:
+        raise HTTPException(404, "guest sign-in is unavailable")
+    return _session(r, Principal("citizen", f"guest-{uuid4().hex}", "Гость"))
+
+
 @router.post("/auth/responder")
 async def auth_responder(r: Rt, body: StaffLogin) -> dict:
+    if r.settings.public_demo:
+        raise HTTPException(403, "staff sign-in is disabled in public demo")
     if body.pin != r.settings.demo_pin:
         raise HTTPException(401, "wrong login or PIN")
     login = body.login.strip().lower()
@@ -346,6 +360,8 @@ async def auth_logout(r: Rt, who: Annotated[Principal, Depends(require("citizen"
 
 @router.post("/auth/dispatcher")
 async def auth_dispatcher(r: Rt, body: StaffLogin) -> dict:
+    if r.settings.public_demo:
+        raise HTTPException(403, "staff sign-in is disabled in public demo")
     if body.login.strip().lower() != "dispatcher" or body.pin != r.settings.demo_pin:
         raise HTTPException(401, "wrong login or PIN")
     return _session(r, Principal("dispatcher", "disp-1", "Диспетчер"))
@@ -383,9 +399,10 @@ async def create_incident(r: Rt, who: Citizen, body: IncidentIn) -> dict:
                  if i.citizen_id == who.sub and i.status in ACTIVE_INCIDENT]
     if len(mine_open) >= 3:
         raise HTTPException(429, "too many open calls for this account")
+    public_demo = r.settings.public_demo
     incident = guard(r.engine.create_incident, body.category, body.lat, body.lon,
                      description=body.description, address=body.address, citizen_id=who.sub,
-                     caller_name=who.name, caller_phone=body.phone or who.phone)
+                     caller_name=who.name, caller_phone="" if public_demo else body.phone or who.phone)
     await r.flush()
     return ser.incident_public(r.engine, incident, private=True)
 

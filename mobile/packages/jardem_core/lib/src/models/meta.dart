@@ -13,6 +13,7 @@ class Meta {
     this.center = kDemoPoint,
     this.bbox = kAlmatyBounds,
     this.demo = true,
+    this.publicDemo = false,
     this.disclaimer = kDefaultDisclaimer,
     this.emergencyPhone = '112',
     this.phones = const {},
@@ -31,6 +32,7 @@ class Meta {
       center: lat != null && lon != null ? LatLng(lat, lon) : kDemoPoint,
       bbox: GeoBounds.fromList(j['bbox']) ?? kAlmatyBounds,
       demo: boolean(j, 'demo', true),
+      publicDemo: boolean(j, 'public_demo', false),
       disclaimer: str(j, 'disclaimer', kDefaultDisclaimer),
       emergencyPhone: str(j, 'emergency_phone', '112'),
       phones: {
@@ -49,6 +51,7 @@ class Meta {
   final LatLng center;
   final GeoBounds bbox;
   final bool demo;
+  final bool publicDemo;
   final String disclaimer;
   final String emergencyPhone;
   final Map<String, String> phones;

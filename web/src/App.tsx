@@ -5,7 +5,7 @@ import { ArrowRight, Phone } from "./components/Icons";
 import { LiveMap } from "./components/LiveMap";
 import {
   APP_URL, AppCta, Categories, Faq, Footer, ForResponders, Header, HowItWorks, LiveStats,
-  NearestUnits, Optimizer, PhoneFrame, QrButton, StoreBadges,
+  NearestUnits, Optimizer, PhoneFrame, QrButton,
 } from "./components/Sections";
 import { useLive } from "./hooks/useLive";
 import { insideBbox } from "./lib/geo";
@@ -109,7 +109,7 @@ export function App() {
               <a className="btn btn--primary btn--lg" href={APP_URL}><Phone /> Перейти в приложение <ArrowRight /></a>
               <QrButton />
             </div>
-            <StoreBadges />
+            {meta?.android_download_url && <a className="btn btn--ghost" href={meta.android_download_url}>Скачать APK для Android</a>}
           </div>
           <div className="hero__phone">
             <PhoneFrame src="/images/app-home.png" alt="Карта служб в приложении Jardem.ai" tilt />
@@ -127,11 +127,11 @@ export function App() {
           <Categories catalog={live.catalog} stats={live.stats} />
         </div>
 
-        <AppCta appUrl={meta?.app_url ?? new URL(APP_URL, location.origin).href} />
+        <AppCta appUrl={meta?.app_url ?? new URL(APP_URL, location.origin).href} androidDownloadUrl={meta?.android_download_url} />
         <LiveStats stats={live.stats} online={live.online} />
         <HowItWorks />
         <Optimizer comparison={comparison} service={service} loading={comparing} />
-        <ForResponders />
+        {!meta?.public_demo && <ForResponders />}
         <Faq />
         <Footer />
       </div>

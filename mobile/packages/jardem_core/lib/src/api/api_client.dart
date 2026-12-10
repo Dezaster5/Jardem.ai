@@ -89,6 +89,8 @@ class ApiClient {
   Future<Session> loginCitizen({required String phone, String name = ''}) =>
       _login('/auth/citizen', {'phone': phone, 'name': name});
 
+  Future<Session> loginGuest() => _login('/auth/guest', {});
+
   Future<Session> loginResponder({required String login, required String pin}) =>
       _login('/auth/responder', {'login': login, 'pin': pin});
 

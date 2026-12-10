@@ -55,6 +55,8 @@ export interface Meta {
   strategy: string;
   sim_speed: number;
   app_url: string;
+  public_demo?: boolean;
+  android_download_url?: string;
 }
 
 export interface Traffic {

@@ -3,11 +3,8 @@
     <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION"/>
     <uses-permission android:name="android.permission.ACCESS_COARSE_LOCATION"/>
 
-    <!-- Cleartext HTTP is allowed because the development API runs on
-         http://10.0.2.2:8080 (emulator) / the LAN host. Put the production API
-         behind HTTPS and drop this attribute for a release build. -->
     <application
-        android:usesCleartextTraffic="true"
+        android:usesCleartextTraffic="${jardemCleartext}"
         android:label="Jardem.ai"
         android:name="${applicationName}"
         android:icon="@mipmap/ic_launcher">

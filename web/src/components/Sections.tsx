@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { Comparison, ServiceId, ServiceInfo, Stats, Unit } from "../api/types";
 import { formatDistance, formatEta, plural } from "../lib/format";
 import { SERVICE_ORDER, SERVICE_STYLES, shortCategory } from "../lib/services";
-import { Apple, ArrowRight, Phone, Pin, Play, Qr, ServiceIcon } from "./Icons";
+import { ArrowRight, Phone, Pin, Qr, ServiceIcon } from "./Icons";
 import { Logo } from "./Brand";
 
 export const APP_URL = "/app/citizen/";
@@ -23,20 +23,6 @@ export function Header({ city }: { city: string }) {
       <span className="header__city"><Pin size={16} /> {city}</span>
       <a className="btn btn--primary" href={APP_URL}>Открыть приложение <ArrowRight /></a>
     </header>
-  );
-}
-
-export function StoreBadges() {
-  // Native builds are not published yet; the badges lead to the web build of the same app.
-  return (
-    <div className="stores">
-      <a className="store" href={APP_URL} title="Нативная сборка ещё не опубликована — откроется веб-версия приложения">
-        <Apple /><span><small>Скоро в</small>App Store</span>
-      </a>
-      <a className="store" href={APP_URL} title="Нативная сборка ещё не опубликована — откроется веб-версия приложения">
-        <Play /><span><small>Скоро в</small>Google Play</span>
-      </a>
-    </div>
   );
 }
 
@@ -114,7 +100,7 @@ export function Categories({ catalog, stats }: { catalog: ServiceInfo[]; stats: 
   );
 }
 
-export function AppCta({ appUrl }: { appUrl: string }) {
+export function AppCta({ appUrl, androidDownloadUrl }: { appUrl: string; androidDownloadUrl?: string }) {
   return (
     <section className="cta" id="app">
       <div className="cta__text">
@@ -127,7 +113,7 @@ export function AppCta({ appUrl }: { appUrl: string }) {
         <div>
           <b>Сканируйте QR-код, чтобы открыть приложение</b>
           <p>Камера телефона откроет Jardem.ai в браузере — установка не требуется.</p>
-          <StoreBadges />
+            {androidDownloadUrl && <a className="btn btn--ghost" href={androidDownloadUrl}>Скачать APK для Android</a>}
         </div>
       </div>
       <PhoneFrame src="/images/app-splash.png" alt="Экран приложения Jardem.ai" />

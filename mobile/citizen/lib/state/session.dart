@@ -43,7 +43,14 @@ class SessionController extends StateNotifier<Session?> {
 
   /// `POST /auth/citizen`; throws [ApiException] on failure.
   Future<void> signIn({required String phone, required String name}) async {
-    final session = await _api.loginCitizen(phone: formatKzPhone(phone), name: name.trim());
+    await _save(await _api.loginCitizen(phone: formatKzPhone(phone), name: name.trim()));
+  }
+
+  Future<void> signInAsGuest() async {
+    await _save(await _api.loginGuest());
+  }
+
+  Future<void> _save(Session session) async {
     await _prefs.setString(kSessionKey, jsonEncode(session.toJson()));
     if (mounted) state = session;
   }

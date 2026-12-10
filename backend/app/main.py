@@ -15,6 +15,11 @@ from app.runtime import Runtime
 def create_app(settings: Settings | None = None, graph: RoadGraph | None = None,
                run_loop: bool = True) -> FastAPI:
     settings = settings or get_settings()
+    if settings.public_demo and (
+        len(settings.jwt_secret) < 32
+        or settings.jwt_secret == "local-demo-secret-change-me-before-any-pilot"
+    ):
+        raise ValueError("Set a unique JARDEM_JWT_SECRET of at least 32 characters for the public demo")
     logging.basicConfig(level=logging.INFO, format="%(asctime)s %(name)s %(levelname)s %(message)s")
 
     @asynccontextmanager

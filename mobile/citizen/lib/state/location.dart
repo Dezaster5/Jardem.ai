@@ -76,6 +76,10 @@ class LocationController extends StateNotifier<UserLocation> {
   /// Asks the device for a fix. Falls back to the demo point when the fix is
   /// unavailable, denied, or outside the service area.
   Future<UserLocation> locate() async {
+    if (_ref.read(publicDemoProvider)) {
+      state = const UserLocation.demo('В демонстрации используется тестовая точка.');
+      return state;
+    }
     if (_locating) return state;
     _locating = true;
     try {

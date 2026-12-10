@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:jardem_core/jardem_core.dart';
 
 import '../../shared/widgets.dart';
+import '../../state/providers.dart';
 import '../../state/session.dart';
 
 /// Shows the phone + name sheet; resolves to true once signed in.
@@ -35,13 +36,19 @@ class _SignInSheetState extends ConsumerState<SignInSheet> {
   }
 
   Future<void> _submit() async {
-    if (_busy || !_form.currentState!.validate()) return;
+    final publicDemo = ref.read(publicDemoProvider);
+    if (_busy || (!publicDemo && !_form.currentState!.validate())) return;
     setState(() {
       _busy = true;
       _error = null;
     });
     try {
-      await ref.read(sessionProvider.notifier).signIn(phone: _phone.text, name: _name.text);
+      final session = ref.read(sessionProvider.notifier);
+      if (publicDemo) {
+        await session.signInAsGuest();
+      } else {
+        await session.signIn(phone: _phone.text, name: _name.text);
+      }
       if (mounted) Navigator.of(context).pop(true);
     } catch (e) {
       if (mounted) {
@@ -55,6 +62,7 @@ class _SignInSheetState extends ConsumerState<SignInSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final publicDemo = ref.watch(publicDemoProvider);
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.viewInsetsOf(context).bottom),
       child: Form(
@@ -64,45 +72,52 @@ class _SignInSheetState extends ConsumerState<SignInSheet> {
             mainAxisSize: MainAxisSize.min,
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Text('Давайте знакомиться', style: JardemTheme.text(20, FontWeight.w800)),
+              Text(
+                publicDemo ? 'Демонстрация Jardem.ai' : 'Давайте знакомиться',
+                style: JardemTheme.text(20, FontWeight.w800),
+              ),
               const SizedBox(height: 4),
               Text(
-                'Номер нужен, чтобы экипаж мог с вами связаться. В демо-версии код из SMS не требуется.',
+                publicDemo
+                    ? 'Экипажи и вызовы смоделированы. В реальной экстренной ситуации звоните 112.'
+                    : 'Номер нужен, чтобы экипаж мог с вами связаться. В демо-версии код из SMS не требуется.',
                 style: JardemTheme.text(13, FontWeight.w500, color: JardemColors.muted, height: 1.35),
               ),
-              const FieldLabel('Телефон'),
-              TextFormField(
-                key: const Key('signin-phone'),
-                controller: _phone,
-                keyboardType: TextInputType.phone,
-                autofillHints: const [AutofillHints.telephoneNumber],
-                textInputAction: TextInputAction.next,
-                decoration: const InputDecoration(
-                  hintText: '+7 777 123 45 67',
-                  prefixIcon: Icon(Icons.phone_rounded, size: 20, color: JardemColors.faint),
+              if (!publicDemo) ...[
+                const FieldLabel('Телефон'),
+                TextFormField(
+                  key: const Key('signin-phone'),
+                  controller: _phone,
+                  keyboardType: TextInputType.phone,
+                  autofillHints: const [AutofillHints.telephoneNumber],
+                  textInputAction: TextInputAction.next,
+                  decoration: const InputDecoration(
+                    hintText: '+7 777 123 45 67',
+                    prefixIcon: Icon(Icons.phone_rounded, size: 20, color: JardemColors.faint),
+                  ),
+                  validator: (v) => isValidKzPhone(v) ? null : 'Введите номер в формате +7 XXX XXX XX XX',
                 ),
-                validator: (v) => isValidKzPhone(v) ? null : 'Введите номер в формате +7 XXX XXX XX XX',
-              ),
-              const FieldLabel('Как к вам обращаться'),
-              TextFormField(
-                key: const Key('signin-name'),
-                controller: _name,
-                textCapitalization: TextCapitalization.words,
-                autofillHints: const [AutofillHints.givenName],
-                textInputAction: TextInputAction.done,
-                onFieldSubmitted: (_) => _submit(),
-                decoration: const InputDecoration(
-                  hintText: 'Имя',
-                  prefixIcon: Icon(Icons.person_rounded, size: 20, color: JardemColors.faint),
+                const FieldLabel('Как к вам обращаться'),
+                TextFormField(
+                  key: const Key('signin-name'),
+                  controller: _name,
+                  textCapitalization: TextCapitalization.words,
+                  autofillHints: const [AutofillHints.givenName],
+                  textInputAction: TextInputAction.done,
+                  onFieldSubmitted: (_) => _submit(),
+                  decoration: const InputDecoration(
+                    hintText: 'Имя',
+                    prefixIcon: Icon(Icons.person_rounded, size: 20, color: JardemColors.faint),
+                  ),
+                  validator: (v) => (v ?? '').trim().isEmpty ? 'Укажите имя' : null,
                 ),
-                validator: (v) => (v ?? '').trim().isEmpty ? 'Укажите имя' : null,
-              ),
+              ],
               if (_error != null) ...[
                 const SizedBox(height: 10),
                 Text(_error!, style: JardemTheme.text(13, FontWeight.w600, color: JardemColors.danger)),
               ],
               const SizedBox(height: 18),
-              PrimaryButton(label: 'Продолжить', loading: _busy, onPressed: _submit),
+              PrimaryButton(label: publicDemo ? 'Войти как гость' : 'Продолжить', loading: _busy, onPressed: _submit),
             ],
           ),
         ),

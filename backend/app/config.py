@@ -11,6 +11,7 @@ class Settings(BaseSettings):
     jwt_secret: str = "dev-only-change-me"
     demo_pin: str = "1234"  # sign-in PIN for the demo responder and dispatcher accounts
     cors_origins: str = "*"
+    public_demo: bool = False
 
     strategy: str = "jardem"
     auto_dispatch: bool = True
@@ -22,6 +23,7 @@ class Settings(BaseSettings):
     ambient_hotspots: int = 0
 
     public_app_url: str = "http://localhost:8080/app/citizen/"
+    android_download_url: str = ""
 
 
 def get_settings() -> Settings:

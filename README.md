@@ -7,6 +7,7 @@
 ## Запуск
 
 Для Windows см. [запуск через PowerShell](README-LABS.md).
+Для VPS и GitHub Releases см. [публичное демо и сборка Android](docs/public-demo.md).
 
 Нужны Docker, Node.js 20+, Flutter 3.41+.
 

@@ -38,6 +38,11 @@ final metaProvider = FutureProvider<Meta>((ref) async {
   }
 });
 
+final publicDemoProvider = Provider<bool>(
+  (ref) =>
+      const bool.fromEnvironment('JARDEM_PUBLIC_DEMO') || (ref.watch(metaProvider).valueOrNull?.publicDemo ?? false),
+);
+
 final catalogProvider = FutureProvider<List<ServiceInfo>>((ref) => ref.watch(apiClientProvider).catalog());
 
 /// Opens the phone dialler. Returns false when the platform cannot do it.

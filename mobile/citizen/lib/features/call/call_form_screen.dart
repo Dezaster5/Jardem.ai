@@ -149,7 +149,7 @@ class _CallFormScreenState extends ConsumerState<CallFormScreen> {
             at: ref.read(locationProvider).point,
             address: _address.text.trim(),
             description: _description.text.trim(),
-            phone: formatKzPhone(_phone.text),
+            phone: ref.read(publicDemoProvider) ? '' : formatKzPhone(_phone.text),
           );
       ref.invalidate(incidentsProvider);
       if (mounted) context.go('/tracking/${incident.id}');
@@ -172,6 +172,7 @@ class _CallFormScreenState extends ConsumerState<CallFormScreen> {
     final category = info?.category(_category) ?? categories.firstOrNull;
     final location = ref.watch(locationProvider);
     final meta = ref.watch(metaProvider).valueOrNull ?? const Meta();
+    final publicDemo = ref.watch(publicDemoProvider);
     final color = JardemColors.service(_service);
 
     return Scaffold(
@@ -205,7 +206,10 @@ class _CallFormScreenState extends ConsumerState<CallFormScreen> {
                 maxLength: 2000,
                 textCapitalization: TextCapitalization.sentences,
                 onChanged: _onDescriptionChanged,
-                decoration: const InputDecoration(hintText: 'Опишите ситуацию…', counterText: ''),
+                decoration: InputDecoration(
+                  hintText: publicDemo ? 'Опишите вымышленную ситуацию…' : 'Опишите ситуацию…',
+                  counterText: '',
+                ),
               ),
               if (_triage != null)
                 TriageHint(
@@ -219,7 +223,8 @@ class _CallFormScreenState extends ConsumerState<CallFormScreen> {
                   }),
                 ),
               const SizedBox(height: 12),
-              _MediaPicker(media: _media, onAdd: _pickMedia, onRemove: (m) => setState(() => _media.remove(m))),
+              if (!publicDemo)
+                _MediaPicker(media: _media, onAdd: _pickMedia, onRemove: (m) => setState(() => _media.remove(m))),
               const FieldLabel('Точный адрес'),
               TextFormField(
                 key: const Key('call-address'),
@@ -236,17 +241,19 @@ class _CallFormScreenState extends ConsumerState<CallFormScreen> {
                 ),
                 validator: (v) => (v ?? '').trim().length < 3 ? 'Укажите адрес, чтобы экипаж быстрее вас нашёл' : null,
               ),
-              const FieldLabel('Контактный телефон'),
-              TextFormField(
-                key: const Key('call-phone'),
-                controller: _phone,
-                keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(
-                  hintText: '+7 777 123 45 67',
-                  prefixIcon: Icon(Icons.phone_outlined, size: 20, color: JardemColors.muted),
+              if (!publicDemo) ...[
+                const FieldLabel('Контактный телефон'),
+                TextFormField(
+                  key: const Key('call-phone'),
+                  controller: _phone,
+                  keyboardType: TextInputType.phone,
+                  decoration: const InputDecoration(
+                    hintText: '+7 777 123 45 67',
+                    prefixIcon: Icon(Icons.phone_outlined, size: 20, color: JardemColors.muted),
+                  ),
+                  validator: (v) => isValidKzPhone(v) ? null : 'Введите номер в формате +7 XXX XXX XX XX',
                 ),
-                validator: (v) => isValidKzPhone(v) ? null : 'Введите номер в формате +7 XXX XXX XX XX',
-              ),
+              ],
               const SizedBox(height: 18),
               if (_error != null)
                 Container(
@@ -270,7 +277,7 @@ class _CallFormScreenState extends ConsumerState<CallFormScreen> {
                 ),
               PrimaryButton(
                 key: const Key('call-submit'),
-                label: _service.callLabel,
+                label: publicDemo ? 'Запустить тестовый вызов' : _service.callLabel,
                 icon: Icons.emergency_share_rounded,
                 color: JardemColors.danger,
                 radius: 16,
