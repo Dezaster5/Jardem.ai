@@ -13,7 +13,7 @@ class PhoneFrame extends StatelessWidget {
     final media = MediaQuery.of(context);
     if (media.size.width <= maxWidth) return child;
     return ColoredBox(
-      color: const Color(0xFFE4EEFA),
+      color: JardemColors.border,
       child: Center(
         child: Container(
           width: maxWidth,

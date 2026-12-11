@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../theme/jardem_colors.dart';
 import '../theme/jardem_theme.dart';
 
-/// Filled pill button («Начать», «Вызвать»). Shows a spinner while [loading].
+/// Filled action button («Начать», «Вызвать»). Shows a spinner while [loading].
 class PrimaryButton extends StatelessWidget {
   const PrimaryButton({
     super.key,
@@ -14,7 +14,7 @@ class PrimaryButton extends StatelessWidget {
     this.color = JardemColors.primary,
     this.loading = false,
     this.height = 52,
-    this.radius = 999,
+    this.radius = JardemTheme.radiusField,
   });
 
   final String label;
@@ -32,38 +32,30 @@ class PrimaryButton extends StatelessWidget {
     return SizedBox(
       height: height,
       width: double.infinity,
-      child: DecoratedBox(
-        decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(radius),
-          boxShadow: enabled
-              ? [BoxShadow(color: color.withValues(alpha: 0.35), blurRadius: 16, offset: const Offset(0, 6))]
-              : null,
+      child: FilledButton(
+        onPressed: enabled ? onPressed : null,
+        style: FilledButton.styleFrom(
+          backgroundColor: color,
+          disabledBackgroundColor: color.withValues(alpha: 0.45),
+          foregroundColor: Colors.white,
+          disabledForegroundColor: Colors.white,
+          padding: const EdgeInsets.symmetric(horizontal: 18),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
+          textStyle: JardemTheme.text(16, FontWeight.w700, color: Colors.white),
         ),
-        child: FilledButton(
-          onPressed: enabled ? onPressed : null,
-          style: FilledButton.styleFrom(
-            backgroundColor: color,
-            disabledBackgroundColor: color.withValues(alpha: 0.45),
-            foregroundColor: Colors.white,
-            disabledForegroundColor: Colors.white,
-            padding: const EdgeInsets.symmetric(horizontal: 18),
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(radius)),
-            textStyle: JardemTheme.text(16, FontWeight.w700, color: Colors.white),
-          ),
-          child: loading
-              ? const SizedBox.square(
-                  dimension: 22,
-                  child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
-                )
-              : Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (icon != null) ...[Icon(icon, size: 20), const SizedBox(width: 8)],
-                    Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis)),
-                    if (trailingIcon != null) ...[const SizedBox(width: 8), Icon(trailingIcon, size: 20)],
-                  ],
-                ),
-        ),
+        child: loading
+            ? const SizedBox.square(
+                dimension: 22,
+                child: CircularProgressIndicator(strokeWidth: 2.5, color: Colors.white),
+              )
+            : Row(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  if (icon != null) ...[Icon(icon, size: 20), const SizedBox(width: 8)],
+                  Flexible(child: Text(label, maxLines: 1, overflow: TextOverflow.ellipsis)),
+                  if (trailingIcon != null) ...[const SizedBox(width: 8), Icon(trailingIcon, size: 20)],
+                ],
+              ),
       ),
     );
   }
@@ -136,8 +128,8 @@ class SquareIconButton extends StatelessWidget {
   Widget build(BuildContext context) {
     final button = Material(
       color: background,
-      elevation: bordered ? 0 : 3,
-      shadowColor: const Color(0x331A4B8C),
+      elevation: bordered ? 0 : 1,
+      shadowColor: JardemColors.border,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(14),
         side: bordered ? const BorderSide(color: JardemColors.border, width: 1.5) : BorderSide.none,

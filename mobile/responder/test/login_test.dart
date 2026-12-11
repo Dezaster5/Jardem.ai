@@ -12,7 +12,7 @@ void main() {
     final h = Harness(signedIn: false);
     await h.pump(tester);
     expect(find.byType(LoginScreen), findsOneWidget);
-    expect(find.text('Работаем\nради жизни'), findsOneWidget);
+    expect(find.text('Кабинет экипажа'), findsOneWidget);
     expect(find.text('Войти в систему'), findsOneWidget);
     expect(find.text('Сменить пользователя'), findsOneWidget);
     expect(find.text('Демо-режим: вызовы и экипажи смоделированы'), findsOneWidget);

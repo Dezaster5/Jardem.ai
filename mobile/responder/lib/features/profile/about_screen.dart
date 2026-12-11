@@ -26,7 +26,7 @@ class AboutScreen extends ConsumerWidget {
           const SizedBox(height: 16),
           Text(
             'Jardem.ai — прототип единой платформы вызова экстренных служб Алматы (дипломный проект). '
-            'Приложение экипажа, версия 1.0.0.',
+            'Приложение экипажа, версия 1.1.0.',
             textAlign: TextAlign.center,
             style: body,
           ),
@@ -77,7 +77,7 @@ class AboutScreen extends ConsumerWidget {
           const SizedBox(height: 12),
           TextButton(
             onPressed: () =>
-                showLicensePage(context: context, applicationName: 'Jardem.ai — Экипаж', applicationVersion: '1.0.0'),
+                showLicensePage(context: context, applicationName: 'Jardem.ai — Экипаж', applicationVersion: '1.1.0'),
             child: const Text('Лицензии открытого ПО'),
           ),
         ],

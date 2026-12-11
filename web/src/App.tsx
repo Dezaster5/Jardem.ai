@@ -5,7 +5,7 @@ import { ArrowRight, Phone } from "./components/Icons";
 import { LiveMap } from "./components/LiveMap";
 import {
   APP_URL, AppCta, Categories, Faq, Footer, ForResponders, Header, HowItWorks, LiveStats,
-  NearestUnits, Optimizer, PhoneFrame, QrButton,
+  NearestUnits, Optimizer,
 } from "./components/Sections";
 import { useLive } from "./hooks/useLive";
 import { insideBbox } from "./lib/geo";
@@ -100,21 +100,14 @@ export function App() {
 
         <section className="hero">
           <div className="hero__text">
-            <h1>Экстренные службы ближе, чем кажется</h1>
-            <p>
-              Найдите ближайшие станции скорой помощи, полиции, пожарных и спасателей на карте. Изучите
-              доступные службы — для оформления вызова перейдите в приложение Jardem.ai.
-            </p>
+            <h1>Экстренные службы Алматы</h1>
+            <p>Выберите точку на карте, чтобы увидеть ближайшие экипажи и время в пути.</p>
             <div className="hero__actions">
-              <a className="btn btn--primary btn--lg" href={APP_URL}><Phone /> Перейти в приложение <ArrowRight /></a>
-              <QrButton />
+              <a className="btn btn--primary" href={APP_URL}>Открыть приложение <ArrowRight /></a>
+              {meta?.android_download_url && <a className="hero__download" href={meta.android_download_url}>Скачать APK</a>}
             </div>
-            {meta?.android_download_url && <a className="btn btn--ghost" href={meta.android_download_url}>Скачать APK для Android</a>}
           </div>
-          <div className="hero__phone">
-            <PhoneFrame src="/images/app-home.png" alt="Карта служб в приложении Jardem.ai" tilt />
-          </div>
-          <div className="hero__map">
+          <div className="hero__map" id="map">
             <LiveMap units={units} traffic={live.traffic} point={point} onPoint={setPoint} service={service}
               onService={setService} highlight={highlight} route={route} onLocate={locate} />
           </div>
@@ -122,18 +115,18 @@ export function App() {
 
         {(notice || live.error) && <p className="notice" role="status">{notice ?? live.error}</p>}
 
+        <LiveStats stats={live.stats} online={live.online} />
         <div className="row">
           <NearestUnits units={cards} loading={units.length === 0 && !live.error} onPick={(u) => setService(u.service)} />
           <Categories catalog={live.catalog} stats={live.stats} />
         </div>
 
         <AppCta appUrl={meta?.app_url ?? new URL(APP_URL, location.origin).href} androidDownloadUrl={meta?.android_download_url} />
-        <LiveStats stats={live.stats} online={live.online} />
         <HowItWorks />
         <Optimizer comparison={comparison} service={service} loading={comparing} />
-        {!meta?.public_demo && <ForResponders />}
+        {meta && !meta.public_demo && <ForResponders />}
         <Faq />
-        <Footer />
+        <Footer showStaff={meta?.public_demo === false} />
       </div>
     </div>
   );

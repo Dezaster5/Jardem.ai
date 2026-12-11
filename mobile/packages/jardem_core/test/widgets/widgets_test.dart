@@ -18,18 +18,18 @@ Widget _host(Widget child, {double width = 390, double height = 600}) => Materia
 void main() {
   setUpAll(() => JardemMap.tilesEnabled = false);
 
-  testWidgets('theme uses bundled Manrope and the mock-up palette', (tester) async {
+  testWidgets('theme uses bundled Manrope and the service palette', (tester) async {
     final theme = JardemTheme.light();
     expect(theme.textTheme.bodyMedium!.fontFamily, 'packages/jardem_core/Manrope');
-    expect(theme.scaffoldBackgroundColor, const Color(0xFFF3F8FE));
-    expect(theme.colorScheme.primary, const Color(0xFF1A8CFF));
-    expect(JardemColors.service(ServiceType.ambulance), const Color(0xFFF03E3E));
-    expect(JardemColors.service(ServiceType.police), const Color(0xFF1E6FE0));
-    expect(JardemColors.service(ServiceType.fire), const Color(0xFFF5821F));
-    expect(JardemColors.service(ServiceType.rescue), const Color(0xFF12B886));
+    expect(theme.scaffoldBackgroundColor, const Color(0xFFF5F7F5));
+    expect(theme.colorScheme.primary, const Color(0xFF006C58));
+    expect(JardemColors.service(ServiceType.ambulance), const Color(0xFFC53643));
+    expect(JardemColors.service(ServiceType.police), const Color(0xFF245DC1));
+    expect(JardemColors.service(ServiceType.fire), const Color(0xFFAF4D13));
+    expect(JardemColors.service(ServiceType.rescue), const Color(0xFF087F59));
     final style = JardemTheme.text(14, FontWeight.w700);
     expect(style.fontVariations, const [FontVariation('wght', 700)]);
-    expect(style.color, const Color(0xFF0F1E3D));
+    expect(style.color, const Color(0xFF182E2B));
   });
 
   testWidgets('StatusChip shows Свободен / Занят with the right tone', (tester) async {
@@ -133,7 +133,6 @@ void main() {
     await tester.pumpWidget(_host(const JardemLogo(size: 100)));
     await tester.pump();
     expect(find.text('Jardem.ai'), findsOneWidget);
-    expect(find.text('EMERGENCY AGGREGATOR PLATFORM'), findsOneWidget);
     await tester.pumpWidget(_host(const JardemLogo(size: 40, wordmark: false)));
     expect(find.text('Jardem.ai'), findsNothing);
     await tester.pumpWidget(_host(const JardemLogo(size: 40, horizontal: true)));

@@ -27,133 +27,18 @@ class LoginScreen extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    return Scaffold(
-      backgroundColor: Colors.white,
-      body: LayoutBuilder(
-        builder: (context, box) {
-          final short = box.maxHeight < 700;
-          return Stack(
-            children: [
-              Positioned(left: 0, right: 0, bottom: 0, height: box.maxHeight * 0.52, child: const _Skyline()),
-              SafeArea(
-                child: Padding(
-                  padding: const EdgeInsets.fromLTRB(24, 0, 24, 16),
-                  child: Column(
-                    children: [
-                      SizedBox(height: box.maxHeight * (short ? 0.04 : 0.09)),
-                      JardemLogo(size: short ? 96 : 128),
-                      SizedBox(height: short ? 14 : 28),
-                      Text(
-                        'Работаем\nради жизни',
-                        textAlign: TextAlign.center,
-                        style: JardemTheme.text(20, FontWeight.w500, color: const Color(0xFF3C5A82), height: 1.3),
-                      ),
-                      const Spacer(),
-                      const _Vehicles(),
-                      SizedBox(height: short ? 14 : 22),
-                      PrimaryButton(
-                        key: const Key('login-open'),
-                        label: 'Войти в систему',
-                        height: 56,
-                        radius: 16,
-                        onPressed: () => _signIn(context),
-                      ),
-                      const SizedBox(height: 4),
-                      TextButton(
-                        key: const Key('login-switch'),
-                        onPressed: () => _switchUser(context, ref),
-                        child: const Text(
-                          'Сменить пользователя',
-                          style: TextStyle(decoration: TextDecoration.underline),
-                        ),
-                      ),
-                      const DemoNotice(),
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          );
-        },
+  Widget build(BuildContext context, WidgetRef ref) => WelcomeView(
+    image: 'assets/images/ambulance_kz_1.jpg',
+    title: 'Кабинет экипажа',
+    description: 'Принимайте назначения, открывайте маршрут и отмечайте прибытие на вызов.',
+    actions: [
+      PrimaryButton(key: const Key('login-open'), label: 'Войти в систему', onPressed: () => _signIn(context)),
+      TextButton(
+        key: const Key('login-switch'),
+        onPressed: () => _switchUser(context, ref),
+        child: const Text('Сменить пользователя'),
       ),
-    );
-  }
-}
-
-/// Real Kazakhstan vehicles (Wikimedia Commons, credited in «О приложении»).
-class _Vehicles extends StatelessWidget {
-  const _Vehicles();
-
-  static const _photos = [
-    ('ambulance_kz_1', ServiceType.ambulance),
-    ('fire_kz_1', ServiceType.fire),
-    ('police_kz_1', ServiceType.police),
-  ];
-
-  @override
-  Widget build(BuildContext context) => Row(
-    children: [
-      for (var i = 0; i < _photos.length; i++) ...[
-        if (i > 0) const SizedBox(width: 10),
-        Expanded(
-          child: Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.white, width: 3),
-              boxShadow: JardemColors.cardShadow,
-            ),
-            child: AspectRatio(
-              aspectRatio: 1.25,
-              child: LayoutBuilder(
-                builder: (context, c) => UnitPhoto(
-                  photo: _photos[i].$1,
-                  service: _photos[i].$2,
-                  width: c.maxWidth,
-                  height: c.maxHeight,
-                  radius: 13,
-                ),
-              ),
-            ),
-          ),
-        ),
-      ],
-    ],
-  );
-}
-
-class _Skyline extends StatelessWidget {
-  const _Skyline();
-
-  @override
-  Widget build(BuildContext context) => Stack(
-    fit: StackFit.expand,
-    clipBehavior: Clip.none,
-    children: [
-      Image.asset(
-        'assets/images/almaty_skyline_1.jpg',
-        package: 'jardem_core',
-        fit: BoxFit.cover,
-        alignment: const Alignment(0, 0.2),
-        errorBuilder: (_, _, _) => const ColoredBox(color: JardemColors.background),
-      ),
-      // Fade from the white page into the photo and a veil under the controls.
-      const Positioned(
-        left: 0,
-        right: 0,
-        top: -2,
-        bottom: 0,
-        child: DecoratedBox(
-          decoration: BoxDecoration(
-            gradient: LinearGradient(
-              begin: Alignment.topCenter,
-              end: Alignment.bottomCenter,
-              colors: [Colors.white, Color(0xB3FFFFFF), Color(0x40FFFFFF), Color(0xB3EAF4FF)],
-              stops: [0.02, 0.28, 0.55, 1],
-            ),
-          ),
-        ),
-      ),
+      const DemoNotice(),
     ],
   );
 }

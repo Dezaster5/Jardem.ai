@@ -8,7 +8,7 @@ import '../utils/format.dart';
 import '../utils/urls.dart';
 import 'service_badge.dart';
 
-/// White rounded card with the soft blue shadow from the mock-ups.
+/// Surface used for crew, call and profile details.
 class JardemCard extends StatelessWidget {
   const JardemCard({
     super.key,
@@ -38,7 +38,7 @@ class JardemCard extends StatelessWidget {
         color: color,
         shape: RoundedRectangleBorder(
           borderRadius: shape,
-          side: borderColor == null ? BorderSide.none : BorderSide(color: borderColor!),
+          side: BorderSide(color: borderColor ?? JardemColors.border),
         ),
         clipBehavior: Clip.antiAlias,
         child: InkWell(

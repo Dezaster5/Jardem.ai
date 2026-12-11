@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
-import '../theme/jardem_colors.dart';
 import '../theme/jardem_theme.dart';
 
 /// The four-petal mark, optionally with the «Jardem.ai» wordmark.
@@ -29,36 +28,13 @@ class JardemLogo extends StatelessWidget {
       'Jardem.ai',
       style: JardemTheme.text(horizontal ? size * 0.5 : size * 0.36, FontWeight.w800, height: 1.05),
     );
-    final tagline = Text(
-      'EMERGENCY AGGREGATOR PLATFORM',
-      style: JardemTheme.text(
-        horizontal ? size * 0.13 : size * 0.085,
-        FontWeight.w700,
-        color: JardemColors.navy,
-      ).copyWith(letterSpacing: 0.6),
-    );
-    if (horizontal) {
-      return Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          mark,
-          SizedBox(width: size * 0.2),
-          Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [name, tagline],
-          ),
-        ],
-      );
-    }
-    return Column(
+    return Flex(
+      direction: horizontal ? Axis.horizontal : Axis.vertical,
       mainAxisSize: MainAxisSize.min,
       children: [
         mark,
-        SizedBox(height: size * 0.06),
+        SizedBox(width: horizontal ? size * 0.2 : 0, height: horizontal ? 0 : size * 0.08),
         name,
-        SizedBox(height: size * 0.03),
-        tagline,
       ],
     );
   }

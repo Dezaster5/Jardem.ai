@@ -248,7 +248,7 @@ class ServiceSheet extends StatelessWidget {
     decoration: const BoxDecoration(
       color: Colors.white,
       borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      boxShadow: [BoxShadow(color: Color(0x1F1A4B8C), blurRadius: 24, offset: Offset(0, -6))],
+      boxShadow: [BoxShadow(color: Color(0x15182E2B), blurRadius: 24, offset: Offset(0, -6))],
     ),
     padding: const EdgeInsets.fromLTRB(12, 16, 12, 14),
     child: Column(
@@ -274,7 +274,7 @@ class ServiceSheet extends StatelessWidget {
                   key: Key('service-${s.id}'),
                   label: s.shortTitle,
                   color: JardemColors.service(s),
-                  icon: ServiceIcon(s, size: 19),
+                  icon: ServiceIcon(s, size: 24, color: JardemColors.service(s)),
                   onTap: () => onService(s),
                 ),
               ),
@@ -283,7 +283,7 @@ class ServiceSheet extends StatelessWidget {
                 key: const Key('service-other'),
                 label: 'Другое',
                 color: JardemColors.primary,
-                icon: const Icon(Icons.more_horiz_rounded, color: Colors.white, size: 20),
+                icon: const Icon(Icons.more_horiz_rounded, color: JardemColors.primary, size: 24),
                 onTap: onOther,
               ),
             ),
@@ -318,15 +318,8 @@ class _ServiceTile extends StatelessWidget {
             decoration: BoxDecoration(
               color: Color.lerp(color, Colors.white, 0.9),
               borderRadius: BorderRadius.circular(14),
-              border: Border.all(color: Color.lerp(color, Colors.white, 0.72)!),
             ),
-            child: Container(
-              width: 32,
-              height: 32,
-              alignment: Alignment.center,
-              decoration: BoxDecoration(color: color, shape: BoxShape.circle),
-              child: icon,
-            ),
+            child: icon,
           ),
           const SizedBox(height: 6),
           FittedBox(

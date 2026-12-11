@@ -7,8 +7,8 @@ abstract final class JardemTheme {
   /// Family name of the Manrope font bundled in this package.
   static const String fontFamily = 'packages/jardem_core/Manrope';
 
-  static const double radiusCard = 18;
-  static const double radiusField = 14;
+  static const double radiusCard = 16;
+  static const double radiusField = 12;
 
   /// Text style with an explicit `wght` axis value — Manrope is a variable font.
   static TextStyle text(double size, FontWeight weight, {Color color = JardemColors.navy, double? height}) => TextStyle(
@@ -18,7 +18,7 @@ abstract final class JardemTheme {
     fontVariations: [FontVariation('wght', weight.value.toDouble())],
     color: color,
     height: height,
-    letterSpacing: 0,
+    letterSpacing: size >= 18 ? -size * 0.025 : 0,
   );
 
   static ThemeData light() {
@@ -56,13 +56,13 @@ abstract final class JardemTheme {
       textTheme: textTheme,
       splashFactory: InkSparkle.splashFactory,
       appBarTheme: AppBarTheme(
-        backgroundColor: JardemColors.background,
+        backgroundColor: JardemColors.surface,
         surfaceTintColor: Colors.transparent,
         foregroundColor: JardemColors.navy,
         elevation: 0,
         scrolledUnderElevation: 0,
-        centerTitle: true,
-        titleTextStyle: text(17, FontWeight.w800),
+        centerTitle: false,
+        titleTextStyle: text(18, FontWeight.w700),
       ),
       dividerTheme: const DividerThemeData(color: JardemColors.border, thickness: 1, space: 1),
       inputDecorationTheme: InputDecorationTheme(

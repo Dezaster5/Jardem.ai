@@ -8,10 +8,10 @@ export interface ServiceStyle {
 }
 
 export const SERVICE_STYLES: Record<ServiceId, ServiceStyle> = {
-  ambulance: { id: "ambulance", short: "Скорая", color: "#F03E3E", soft: "#FFECEC" },
-  police: { id: "police", short: "Полиция", color: "#1E6FE0", soft: "#E8F1FE" },
-  fire: { id: "fire", short: "Пожарные", color: "#F5821F", soft: "#FFF1E4" },
-  rescue: { id: "rescue", short: "Спасатели", color: "#12B886", soft: "#E3F8F1" },
+  ambulance: { id: "ambulance", short: "Скорая", color: "#C53643", soft: "#FFECEC" },
+  police: { id: "police", short: "Полиция", color: "#245DC1", soft: "#E8F1FE" },
+  fire: { id: "fire", short: "Пожарные", color: "#AF4D13", soft: "#FFF1E4" },
+  rescue: { id: "rescue", short: "Спасатели", color: "#087F59", soft: "#E3F8F1" },
 };
 
 export const SERVICE_ORDER: ServiceId[] = ["ambulance", "police", "fire", "rescue"];

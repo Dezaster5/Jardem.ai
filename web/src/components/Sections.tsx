@@ -3,7 +3,7 @@ import { useEffect, useState } from "react";
 import type { Comparison, ServiceId, ServiceInfo, Stats, Unit } from "../api/types";
 import { formatDistance, formatEta, plural } from "../lib/format";
 import { SERVICE_ORDER, SERVICE_STYLES, shortCategory } from "../lib/services";
-import { ArrowRight, Phone, Pin, Qr, ServiceIcon } from "./Icons";
+import { ArrowRight, Pin, ServiceIcon } from "./Icons";
 import { Logo } from "./Brand";
 
 export const APP_URL = "/app/citizen/";
@@ -14,7 +14,6 @@ export function Header({ city }: { city: string }) {
     <header className="header">
       <Logo />
       <nav className="header__nav" aria-label="Основная навигация">
-        <a href="#about">О сервисе</a>
         <a href="#services">Экстренные службы</a>
         <a href="#how">Как это работает</a>
         <a href="#app">Приложение</a>
@@ -36,20 +35,12 @@ export function QrCode({ url, size = 148 }: { url: string; size?: number }) {
   return src ? <img className="qr" src={src} width={size} height={size} alt={`QR-код: ${url}`} /> : <div className="qr qr--empty" style={{ width: size, height: size }} />;
 }
 
-export function PhoneFrame({ src, alt, tilt = false }: { src: string; alt: string; tilt?: boolean }) {
-  return (
-    <div className={`phone${tilt ? " phone--tilt" : ""}`}>
-      <div className="phone__screen"><img src={src} alt={alt} loading="lazy" /></div>
-    </div>
-  );
-}
-
 export function NearestUnits({ units, loading, onPick }: { units: Unit[]; loading: boolean; onPick: (unit: Unit) => void }) {
   return (
     <section className="panel" aria-labelledby="nearest-title">
       <div className="panel__head">
         <h2 id="nearest-title">Ближайшие подразделения</h2>
-        <a href="#top" className="link">Смотреть все <ArrowRight size={14} /></a>
+        <a href="#map" className="link">На карте <ArrowRight size={14} /></a>
       </div>
       <div className="nearest">
         {loading && [0, 1, 2].map((i) => <div key={i} className="unit-card unit-card--skeleton" />)}
@@ -79,8 +70,7 @@ export function Categories({ catalog, stats }: { catalog: ServiceInfo[]; stats: 
   return (
     <section className="panel" id="services" aria-labelledby="categories-title">
       <div className="panel__head">
-        <h2 id="categories-title">Категории экстренных служб</h2>
-        <a href="#how" className="link">Подробнее <ArrowRight size={14} /></a>
+        <h2 id="categories-title">Каталог служб</h2>
       </div>
       <div className="categories">
         {catalog.map((service) => {
@@ -104,19 +94,17 @@ export function AppCta({ appUrl, androidDownloadUrl }: { appUrl: string; android
   return (
     <section className="cta" id="app">
       <div className="cta__text">
-        <h2>Для оформления вызова перейдите в приложение</h2>
-        <p>Сайт помогает найти ближайшие подразделения и ознакомиться с доступными службами. Вызов оформляется в приложении Jardem.ai.</p>
-        <a className="btn btn--primary" href={APP_URL}><Phone /> Перейти в приложение <ArrowRight /></a>
-      </div>
-      <div className="cta__qr">
-        <QrCode url={appUrl} />
-        <div>
-          <b>Сканируйте QR-код, чтобы открыть приложение</b>
-          <p>Камера телефона откроет Jardem.ai в браузере — установка не требуется.</p>
-            {androidDownloadUrl && <a className="btn btn--ghost" href={androidDownloadUrl}>Скачать APK для Android</a>}
+        <h2>Jardem на телефоне</h2>
+        <p>Откройте демо в браузере или установите приложение для Android.</p>
+        <div className="cta__actions">
+          <a className="btn btn--primary" href={APP_URL}>Открыть в браузере <ArrowRight /></a>
+          {androidDownloadUrl && <a className="btn btn--ghost" href={androidDownloadUrl}>Скачать APK для Android</a>}
         </div>
       </div>
-      <PhoneFrame src="/images/app-splash.png" alt="Экран приложения Jardem.ai" />
+      <div className="cta__qr">
+        <QrCode url={appUrl} size={102} />
+        <span>Наведите камеру телефона, чтобы открыть приложение</span>
+      </div>
     </section>
   );
 }
@@ -130,8 +118,7 @@ const STEPS = [
 export function HowItWorks() {
   return (
     <section className="block" id="how">
-      <p className="eyebrow">Как это работает</p>
-      <h2>От обращения до прибытия — три шага</h2>
+      <h2>Как проходит вызов</h2>
       <div className="steps">
         {STEPS.map((s) => (
           <article key={s.n} className="step"><span>{s.n}</span><h3>{s.title}</h3><p>{s.text}</p></article>
@@ -151,8 +138,7 @@ export function Optimizer({ comparison, service, loading }: { comparison: Compar
   const byId = new Map(comparison?.candidates.map((c) => [c.id, c]));
   return (
     <section className="block" id="about">
-      <p className="eyebrow">О сервисе</p>
-      <h2>Не «кто ближе», а «кто приедет быстрее — и кого лучше оставить в резерве»</h2>
+      <h2>Как выбирается экипаж</h2>
       <p className="lead">
         Ниже — живой расчёт для точки, выбранной на карте, и службы «{SERVICE_STYLES[service].short}».
         Три стратегии получают одни и те же экипажи и дорожную обстановку.
@@ -223,7 +209,7 @@ export function ForResponders() {
         <a className="btn btn--ghost" href={RESPONDER_URL}>Открыть приложение экипажа <ArrowRight /></a>
         <p className="muted small">Демо-вход: логин smp7, PIN 1234 — бригада «СМП №7».</p>
       </div>
-      <PhoneFrame src="/images/responder-home.png" alt="Экран приложения экипажа" />
+      <img className="responders__photo" src="/images/ambulance_kz_1.jpg" alt="Машина скорой помощи в Алматы" loading="lazy" />
     </section>
   );
 }
@@ -239,8 +225,7 @@ const FAQ = [
 export function Faq() {
   return (
     <section className="block" id="faq">
-      <p className="eyebrow">Вопросы</p>
-      <h2>Коротко о главном</h2>
+      <h2>Частые вопросы</h2>
       <div className="faq">
         {FAQ.map((item, i) => <details key={item.q} open={i === 0}><summary>{item.q}</summary><p>{item.a}</p></details>)}
       </div>
@@ -255,14 +240,14 @@ const CREDITS = [
   "Карта — © OpenStreetMap contributors, OpenFreeMap, OpenMapTiles",
 ];
 
-export function Footer() {
+export function Footer({ showStaff }: { showStaff: boolean }) {
   return (
     <footer className="footer">
       <div className="footer__row">
         <Logo compact />
         <nav aria-label="Нижняя навигация">
           <a href="#about">О сервисе</a><a href="#services">Экстренные службы</a><a href="#app">Приложение</a>
-          <a href="#faq">Частые вопросы</a><a href={RESPONDER_URL}>Для служб</a><a href="/api/docs">API</a>
+          <a href="#faq">Частые вопросы</a>{showStaff && <><a href={RESPONDER_URL}>Для служб</a><a href="/api/docs">API</a></>}
         </nav>
         <span className="footer__copy">© 2026 Jardem.ai · дипломный проект</span>
       </div>
@@ -272,8 +257,4 @@ export function Footer() {
       </details>
     </footer>
   );
-}
-
-export function QrButton() {
-  return <a className="btn btn--ghost" href="#app"><Qr /> Открыть по QR</a>;
 }

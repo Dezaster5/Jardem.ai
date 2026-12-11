@@ -96,7 +96,7 @@ export function LiveMap({ units, traffic, point, onPoint, service, onService, hi
         type: "line",
         source: "route",
         layout: { "line-cap": "round", "line-join": "round" },
-        paint: { "line-width": 3.5, "line-color": "#F03E3E", "line-dasharray": [0.2, 2] },
+        paint: { "line-width": 3.5, "line-color": "#C53643", "line-dasharray": [0.2, 2] },
       });
       setReady(true);
     });
@@ -220,7 +220,13 @@ export function LiveMap({ units, traffic, point, onPoint, service, onService, hi
     if (framed.current === key) return;
     framed.current = key;
     const bounds = boundsOf([[point.lon, point.lat], [highlight.lon, highlight.lat], ...(route ?? [])]);
-    if (bounds) map.fitBounds(bounds, { padding: { top: 100, bottom: 140, left: 110, right: 230 }, maxZoom: 14.5, duration: 700 });
+    if (bounds) {
+      const width = map.getContainer().clientWidth;
+      map.fitBounds(bounds, {
+        padding: { top: 114, bottom: 84, left: Math.min(70, width * 0.12), right: Math.min(180, width * 0.28) },
+        maxZoom: 14.5, duration: 700,
+      });
+    }
   }, [highlight, point.lat, point.lon, route, ready]);
 
   const search = (event: React.FormEvent) => {
@@ -241,7 +247,7 @@ export function LiveMap({ units, traffic, point, onPoint, service, onService, hi
       <div className="livemap__top">
         <form className="livemap__search" onSubmit={search} role="search">
           <Search />
-          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Алматы, Казахстан"
+          <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Найти подразделение"
             aria-label="Поиск подразделения" list="unit-names" />
           <datalist id="unit-names">
             {[...new Set(units.map((u) => u.name))].slice(0, 80).map((name) => <option key={name} value={name} />)}

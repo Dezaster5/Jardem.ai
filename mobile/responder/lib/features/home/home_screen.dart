@@ -490,8 +490,11 @@ class _Action extends StatelessWidget {
         Container(
           width: 40,
           height: 40,
-          decoration: BoxDecoration(color: color, borderRadius: BorderRadius.circular(12)),
-          child: Icon(icon, color: Colors.white, size: 22),
+          decoration: BoxDecoration(
+            color: Color.lerp(color, Colors.white, 0.90),
+            borderRadius: BorderRadius.circular(12),
+          ),
+          child: Icon(icon, color: color, size: 22),
         ),
         const SizedBox(height: 8),
         SizedBox(

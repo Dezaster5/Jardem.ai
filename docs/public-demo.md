@@ -23,4 +23,4 @@ curl --fail http://127.0.0.1:18080/api/v1/health
 
 Для подписанной сборки задайте секреты GitHub Actions `JARDEM_ANDROID_KEYSTORE_BASE64` и `JARDEM_ANDROID_STORE_PASSWORD`. Хранилище PKCS#12 использует псевдоним `jardem-citizen` и одинаковый пароль для хранилища и ключа. Сохраните защищённую резервную копию ключа для последующих обновлений.
 
-Запустите **Build Jardem.ai** с параметром `api_url=https://<адрес>/api/v1`. Скачайте подписанный `Jardem-Citizen.apk` и файл контрольной суммы из артефакта `jardem-android`. Проверьте установку, гостевой вход и создание тестового вызова по HTTPS. Затем добавьте оба файла в GitHub Release. Для показа кнопки на сайте задайте `JARDEM_ANDROID_DOWNLOAD_URL` равным адресу опубликованного релиза или APK.
+Запустите **Build Jardem.ai** с параметром `api_url=https://jardem.duckdns.org/api/v1`. Скачайте подписанный `Jardem-Citizen.apk` и файл контрольной суммы из артефакта `jardem-android`. Проверьте установку, гостевой вход и создание тестового вызова по HTTPS. Затем добавьте оба файла в GitHub Release. Для показа кнопки на сайте задайте `JARDEM_ANDROID_DOWNLOAD_URL` равным адресу опубликованного релиза или APK.

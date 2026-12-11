@@ -79,7 +79,6 @@ class ServiceBadge extends StatelessWidget {
         color: color,
         shape: circle ? BoxShape.circle : BoxShape.rectangle,
         borderRadius: circle ? null : BorderRadius.circular(size * 0.28),
-        boxShadow: [BoxShadow(color: color.withValues(alpha: 0.3), blurRadius: 8, offset: const Offset(0, 3))],
       ),
       child: ServiceIcon(service, size: size * 0.58),
     );

@@ -29,6 +29,8 @@ export 'src/utils/traffic.dart';
 export 'src/utils/triage_text.dart';
 export 'src/utils/urls.dart';
 export 'src/widgets/buttons.dart';
+export 'src/widgets/welcome_view.dart';
+export 'src/widgets/nav_destination.dart';
 export 'src/widgets/cards.dart';
 export 'src/widgets/jardem_logo.dart';
 export 'src/widgets/jardem_map.dart';

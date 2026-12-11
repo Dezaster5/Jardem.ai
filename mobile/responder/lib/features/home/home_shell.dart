@@ -44,16 +44,16 @@ class HomeShell extends ConsumerWidget {
         child: SafeArea(
           top: false,
           child: SizedBox(
-            height: 60,
+            height: 64,
             child: Row(
               children: [
                 for (var i = 0; i < _items.length; i++)
                   Expanded(
-                    child: _NavItem(
+                    child: JardemNavDestination(
                       key: Key('nav-$i'),
                       icon: _items[i].$1,
                       label: _items[i].$2,
-                      badge: i == 3 && shell.currentIndex != 3 ? unread : '',
+                      badge: i == 3 && shell.currentIndex != 3 && unread.isNotEmpty ? CountBadge(unread) : null,
                       selected: shell.currentIndex == i,
                       onTap: () => shell.goBranch(i, initialLocation: i == shell.currentIndex),
                     ),
@@ -61,55 +61,6 @@ class HomeShell extends ConsumerWidget {
               ],
             ),
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _NavItem extends StatelessWidget {
-  const _NavItem({
-    super.key,
-    required this.icon,
-    required this.label,
-    required this.selected,
-    required this.onTap,
-    this.badge = '',
-  });
-
-  final IconData icon;
-  final String label;
-  final String badge;
-  final bool selected;
-  final VoidCallback onTap;
-
-  @override
-  Widget build(BuildContext context) {
-    final color = selected ? JardemColors.primary : JardemColors.faint;
-    return Semantics(
-      button: true,
-      selected: selected,
-      child: InkResponse(
-        onTap: onTap,
-        radius: 40,
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Stack(
-              clipBehavior: Clip.none,
-              children: [
-                Icon(icon, color: color, size: 24),
-                if (badge.isNotEmpty) Positioned(right: -9, top: -4, child: CountBadge(badge)),
-              ],
-            ),
-            const SizedBox(height: 3),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: JardemTheme.text(10.5, selected ? FontWeight.w700 : FontWeight.w600, color: color),
-            ),
-          ],
         ),
       ),
     );

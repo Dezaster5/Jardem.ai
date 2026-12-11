@@ -17,7 +17,7 @@ void main() {
 
       expect(find.byType(OnboardingScreen), findsOneWidget);
       expect(find.text('Jardem.ai'), findsOneWidget);
-      expect(find.text('Помощь ближе,\nчем кажется'), findsOneWidget);
+      expect(find.text('Службы на карте'), findsOneWidget);
       expectNoErrors(tester);
 
       await tester.tap(find.text('Начать'));
