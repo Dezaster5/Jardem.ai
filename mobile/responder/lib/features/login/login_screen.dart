@@ -28,7 +28,7 @@ class LoginScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) => WelcomeView(
-    image: 'assets/images/ambulance_kz_1.jpg',
+    image: 'assets/images/ambulance_kz_1_thumb.jpg',
     title: 'Кабинет экипажа',
     description: 'Принимайте назначения, открывайте маршрут и отмечайте прибытие на вызов.',
     actions: [

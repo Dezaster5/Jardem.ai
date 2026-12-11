@@ -37,7 +37,11 @@ class WelcomeView extends StatelessWidget {
                     Row(
                       children: [
                         const Expanded(
-                          child: Align(alignment: Alignment.centerLeft, child: JardemLogo(size: 40, horizontal: true)),
+                          child: FittedBox(
+                            fit: BoxFit.scaleDown,
+                            alignment: Alignment.centerLeft,
+                            child: JardemLogo(size: 40, horizontal: true),
+                          ),
                         ),
                         const Icon(Icons.location_on_outlined, size: 16, color: JardemColors.muted),
                         const SizedBox(width: 3),
