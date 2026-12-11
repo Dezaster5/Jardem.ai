@@ -284,7 +284,7 @@ export function LiveMap({ units, traffic, point, onPoint, service, onService, hi
         </div>
       )}
       <div className="livemap__hint">
-        <Chevron size={12} /> Нажмите на карту, чтобы выбрать точку{point.demo ? " · сейчас демо-адрес" : ""}
+        <Chevron size={12} /> {point.demo ? "Демо-адрес. Выберите точку на карте" : "Нажмите на карту, чтобы изменить точку"}
       </div>
     </div>
   );

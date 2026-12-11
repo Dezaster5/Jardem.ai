@@ -20,7 +20,7 @@ export function Header({ city }: { city: string }) {
         <a href="#faq">Вопросы</a>
       </nav>
       <span className="header__city"><Pin size={16} /> {city}</span>
-      <a className="btn btn--primary" href={APP_URL}>Открыть приложение <ArrowRight /></a>
+      <a className="btn btn--ghost" href="#map">К карте <ArrowRight /></a>
     </header>
   );
 }
